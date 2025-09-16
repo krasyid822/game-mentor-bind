@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mentor — Team Setup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Mentor — Team Setup</h1>
+    <div class="row" style="justify-content:center; gap:12px">
+      <a class="btn" href="./index.html">Kembali ke Game</a>
+    </div>
+    <p class="subtitle">Tempelkan kode persona mentee untuk rekomendasi tim</p>
+  </header>
+
+  <main class="container" id="app">
+    <section id="screen-mentor" class="screen">
+      <div class="grid">
+        <div class="card">
+          <h3>Tempel Kode Persona</h3>
+          <p>Tempel satu kode per baris (dari layar hasil di game).</p>
+          <textarea id="mentor-codes" rows="8" placeholder="Kode1\nKode2\nKode3"></textarea>
+          <div class="row">
+            <label class="field" style="flex:1">
+              <span>Jumlah tim</span>
+              <input id="mentor-team-count" type="number" min="1" value="1" />
+            </label>
+            <label class="field" style="flex:1">
+              <span>Ukuran tim (opsional)</span>
+              <input id="mentor-team-size" type="number" min="2" placeholder="Kosongkan untuk otomatis" />
+            </label>
+          </div>
+          <div class="card muted">
+            <h4>Kesiapan Memimpin (opsional)</h4>
+            <div class="likert">
+              <label>Saya siap mengarahkan dan memfasilitasi tim</label>
+              <input type="radio" name="mlead1" value="1" />
+              <input type="radio" name="mlead1" value="2" />
+              <input type="radio" name="mlead1" value="3" />
+              <input type="radio" name="mlead1" value="4" />
+              <input type="radio" name="mlead1" value="5" />
+            </div>
+            <div class="likert">
+              <label>Saya mampu menjaga ritme eksekusi tim</label>
+              <input type="radio" name="mlead2" value="1" />
+              <input type="radio" name="mlead2" value="2" />
+              <input type="radio" name="mlead2" value="3" />
+              <input type="radio" name="mlead2" value="4" />
+              <input type="radio" name="mlead2" value="5" />
+            </div>
+            <div class="likert">
+              <label>Saya siap mengelola konflik kolaborasi</label>
+              <input type="radio" name="mlead3" value="1" />
+              <input type="radio" name="mlead3" value="2" />
+              <input type="radio" name="mlead3" value="3" />
+              <input type="radio" name="mlead3" value="4" />
+              <input type="radio" name="mlead3" value="5" />
+            </div>
+          </div>
+          <label class="option" style="margin-top:8px">
+            <input type="checkbox" id="mentor-as-leader" />
+            <span>Saya akan menjadi leader salah satu tim</span>
+          </label>
+          <div class="row" style="margin-top:8px">
+            <button id="btn-analyze" class="btn primary">Analisis</button>
+            <button id="btn-clear-mentor" class="btn">Bersihkan</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Ringkasan Peserta</h3>
+          <div id="mentor-roster"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-mentor-results" class="screen hidden">
+      <h2>Rekomendasi Pembagian Tim</h2>
+      <div id="teams-container" class="grid"></div>
+      <div class="card">
+        <h3>Bagikan Setup Tim</h3>
+        <p>Kode konfigurasi tim (untuk arsip/mentor lain):</p>
+        <textarea id="team-share-code" rows="3" readonly></textarea>
+        <div class="row">
+          <button id="btn-copy-team" class="btn">Salin</button>
+          <button id="btn-back-mentor" class="btn">Kembali</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>© 2025 Mentor Bind • Mentor Module v0.1.0</small>
+  </footer>
+
+  <script src="./src/mentor.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fun Team Vibes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Fun Team Vibes</h1>
+    <div class="row" style="justify-content:center; gap:12px">
+      <label class="mode-option" title="Audio (recheck jika audio tidak berbunyi)">
+        <input type="checkbox" id="toggle-audio" />
+        <span>Audio (off-on jika audio tidak berbunyi)</span>
+      </label>
+    </div>
+  <!-- Game-style background music (hidden audio element) -->
+  <audio id="bg-music" src="./assets/game-music.mp3" loop preload="auto" style="display:none"></audio>
+    <p class="subtitle">Sebuah game hiburan untuk mengenali gaya permainanmu</p>
+  </header>
+
+  <!-- Standby animated background -->
+  <div id="standby-bg" style="position:fixed;z-index:-1;top:0;left:0;width:100vw;height:100vh;pointer-events:none;">
+    <svg width="100%" height="100%" viewBox="0 0 800 600" preserveAspectRatio="none" style="position:absolute;top:0;left:0;">
+      <ellipse id="standby-ellipse" cx="400" cy="300" rx="320" ry="180" fill="#22c55e22">
+        <animate attributeName="rx" values="320;340;320" dur="4s" repeatCount="indefinite" />
+        <animate attributeName="ry" values="180;200;180" dur="4s" repeatCount="indefinite" />
+      </ellipse>
+      <ellipse cx="400" cy="300" rx="120" ry="60" fill="#06b6d422">
+        <animate attributeName="rx" values="120;140;120" dur="5s" repeatCount="indefinite" />
+        <animate attributeName="ry" values="60;80;60" dur="5s" repeatCount="indefinite" />
+      </ellipse>
+    </svg>
+  </div>
+
+  <main class="container" id="app">
+    <!-- Screen: Welcome -->
+    <section id="screen-welcome" class="screen">
+      <h2>Selamat datang!</h2>
+      <p id="welcome-desc-mentee">Mainkan beberapa mini-game singkat dan lihat persona permainanmu.</p>
+      <div class="card">
+        <label class="field">
+          <span>NIM</span>
+          <input id="input-name" type="number" placeholder="Mis. 23051800" />
+        </label>
+        <label class="field">
+          <span>Pilihan bahasa</span>
+          <select id="input-lang">
+            <option value="id">Indonesia</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <div class="row">
+          <button id="btn-start" class="btn primary">Mulai Bermain</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen: Play (intuitive mentee flow) -->
+    <section id="screen-play" class="screen hidden">
+      <div class="progress"><div id="progress-bar" class="progress-bar" style="width:0%"></div></div>
+      <div id="play-stage-container"></div>
+      <div class="row">
+        <button id="btn-prev" type="button" class="btn">Kembali</button>
+        <button id="btn-next" type="button" class="btn primary">Lanjut</button>
+      </div>
+    </section>
+
+    <!-- Screen: Results -->
+    <section id="screen-results" class="screen hidden">
+      <h2>Persona Permainanmu</h2>
+      <div id="results-summary" class="card"></div>
+      <div class="grid">
+        <div class="card">
+          <h3>Rincian Persona</h3>
+          <div id="role-breakdown"></div>
+        </div>
+        <div class="card">
+          <h3>Tips Kolaborasi</h3>
+          <div id="recommendations"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Bagikan kode ini ke grup</h3>
+        <p>Kode persona:</p>
+        <textarea id="share-code" rows="3" readonly></textarea>
+        <div class="row">
+          <button id="btn-copy" class="btn">Salin</button>
+          <button id="btn-restart" class="btn">Ulangi</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>© 2025 Bind • Game Module v0.1.0</small>
+  </footer>
+
+  <script src="./src/script.js" type="module"></script>
+  <script>
+    // Game-style background music loop
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleAudio = document.getElementById('toggle-audio');
+      const bgMusic = document.getElementById('bg-music');
+      function setMusic(enabled) {
+        if (!bgMusic) return;
+        if (enabled) {
+          bgMusic.volume = 0.18;
+          bgMusic.currentTime = 0;
+          bgMusic.play().catch(()=>{});
+        } else {
+          bgMusic.pause();
+          bgMusic.currentTime = 0;
+        }
+      }
+      if (toggleAudio) {
+        toggleAudio.addEventListener('change', (e) => {
+          setMusic(e.target.checked);
+        });
+        setMusic(toggleAudio.checked);
+      }
+    });
+  </script>
+</body>
+</html>
